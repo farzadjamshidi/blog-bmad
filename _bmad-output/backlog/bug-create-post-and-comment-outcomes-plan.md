@@ -3,7 +3,7 @@ title: "Creating a post ends on a missing page, and failed posts and comments lo
 type: bugfix
 ticket: '1'
 created: '2026-12-18'
-status: in-review
+status: built
 baseline_revision: '74ed1249f3e8a3e13ba1de2f153931f11eb81117'
 route: full
 route_source: auto
@@ -91,6 +91,15 @@ Paths are under `repositories/blog-blazor/`.
 ## Plan Change Log
 
 ## Review Triage Log
+
+**Pass 1 (2026-12-18, quick lens):** high 0, medium 0, low 3, false 1, maybe-false 0. No patches, no loopback.
+
+| Finding | Verdict | Route | Evidence |
+|---------|---------|-------|----------|
+| `Post.razor`, `InsertPost`: a 2xx response with an unreadable body shows the create error, and retrying duplicates the post | low | reject | Real: `ReadFromJsonAsync` is inside the `try`. `PostController.Create` always returns `CreatePostDtoRes` with an `Id` on success, so users are unlikely to meet it, and a fix needs an extra branch and message. |
+| `AGENTS.md` in `blog-blazor` says the tests cover only one component | low | defer | Real: the new tests cover two pages. The fix edits an agent-context file, so it is recorded in `deferred-work.md`. |
+| Console logging in the "no response" rows is not asserted | low | reject | Real test gap, but both `catch` blocks log and the test output shows the exceptions. Asserting it means redirecting the global console for a diagnostic line. |
+| Frontmatter `ticket: '1'` does not match issue #2 | false | reject | `'1'` is the ticket's local `id`, as the workflow requires. Issue #2 is its `tracker_id`. |
 
 ## Design Notes
 
