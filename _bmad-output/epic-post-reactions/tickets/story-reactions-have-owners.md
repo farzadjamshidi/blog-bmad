@@ -1,6 +1,6 @@
 ---
-tracker_id: ""
-remote: ""
+tracker_id: "4"
+remote: "https://github.com/farzadjamshidi/blog-bmad/issues/4"
 id: 1
 type: story
 title: "Reactions have owners"
@@ -13,6 +13,7 @@ assignee: ""
 refined: true
 hitl: false
 risk: medium
+tracker_status: backlog
 ---
 
 # Reactions have owners

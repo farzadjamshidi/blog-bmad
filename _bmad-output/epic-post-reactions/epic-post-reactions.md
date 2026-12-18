@@ -1,6 +1,6 @@
 ---
-tracker_id: ""
-remote: ""
+tracker_id: "3"
+remote: "https://github.com/farzadjamshidi/blog-bmad/issues/3"
 type: epic
 title: "Post reactions that belong to a user"
 invariants: [INV-1, INV-2, INV-3]

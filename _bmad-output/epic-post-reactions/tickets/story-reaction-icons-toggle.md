@@ -1,6 +1,6 @@
 ---
-tracker_id: ""
-remote: ""
+tracker_id: "5"
+remote: "https://github.com/farzadjamshidi/blog-bmad/issues/5"
 id: 2
 type: story
 title: "Reaction icons toggle"
@@ -13,6 +13,7 @@ assignee: ""
 refined: true
 hitl: false
 risk: low
+tracker_status: backlog
 ---
 
 # Reaction icons toggle
