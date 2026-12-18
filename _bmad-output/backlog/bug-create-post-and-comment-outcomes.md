@@ -14,7 +14,7 @@ risk: low
 severity: P2
 tracker_id: "2"
 remote: "https://github.com/farzadjamshidi/blog-bmad/issues/2"
-tracker_status: backlog
+tracker_status: done
 ---
 
 # Creating a post ends on a missing page, and failed posts and comments lose the user's text
