@@ -9,10 +9,11 @@ Planning workspace for a blog product built from four separate .NET 8 repositori
 
 - Never push to `master` in any submodule; use a branch and a PR with code review. In this workspace repo, commit directly.
 - Never commit real secrets. The passwords and client secret in `docker-compose.yml`, `realm-blog.json` and `appsettings.Development.json` are dev-only placeholders.
-- Target the local dev environment only. The Azure deployment is retired; the deploy jobs and the Staging/Production settings in `blog` and `blog-blazor` are leftovers.
+- Target the local dev environment only. The Azure deployment is retired; the Staging/Production settings in `blog` and `blog-blazor` are leftovers.
 
 ## Where things are
 
+- Each repo below has its own `AGENTS.md`. Read it before working in that repo.
 - `repositories/blog`: API, database, roles and permissions; also owns `docker-compose.yml` and the Keycloak realm (`keycloak/realm-blog.json`) for the whole system
 - `repositories/blog-gateway`: the browser's only entry point; login, sessions, and proxying of `/api/*` and `/notification*`
 - `repositories/blog-notifications`: consumes RabbitMQ events and pushes them to browsers over SignalR
