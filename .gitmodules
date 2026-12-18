@@ -1,0 +1,16 @@
+[submodule "blog"]
+	path = repositories/blog
+	url = https://github.com/farzadjamshidi/blog
+	branch = master
+[submodule "blog-gateway"]
+	path = repositories/blog-gateway
+	url = https://github.com/farzadjamshidi/blog-gateway
+	branch = master
+[submodule "repositories/blog-notifications"]
+	path = repositories/blog-notifications
+	url = https://github.com/farzadjamshidi/blog-notifications
+	branch = master
+[submodule "repositories/blog-blazor"]
+	path = repositories/blog-blazor
+	url = https://github.com/farzadjamshidi/blog-blazor
+	branch = master
