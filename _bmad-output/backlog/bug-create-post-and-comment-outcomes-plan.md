@@ -3,8 +3,8 @@ title: "Creating a post ends on a missing page, and failed posts and comments lo
 type: bugfix
 ticket: '1'
 created: '2026-12-18'
-status: draft
-baseline_revision: ''
+status: in-progress
+baseline_revision: '74ed1249f3e8a3e13ba1de2f153931f11eb81117'
 route: full
 route_source: auto
 risk: low
