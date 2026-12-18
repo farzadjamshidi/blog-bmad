@@ -3,14 +3,14 @@ title: "Creating a post ends on a missing page, and failed posts and comments lo
 type: bugfix
 ticket: '1'
 created: '2026-12-18'
-status: in-progress
+status: in-review
 baseline_revision: '74ed1249f3e8a3e13ba1de2f153931f11eb81117'
 route: full
 route_source: auto
 risk: low
-review: ''
-review_source: ''
-lenses_ran: []
+review: quick
+review_source: pinned
+lenses_ran: [quick]
 review_loop_iteration: 0
 context: ["repositories/blog-blazor/AGENTS.md"]
 ---
@@ -66,18 +66,27 @@ Paths are under `repositories/blog-blazor/`.
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Blog.Blazor.Test/Pages/StubHttpClientFactory.cs` -- add a small `IHttpClientFactory` over a delegate-based `HttpMessageHandler` -- lets page tests choose a status, a body or an exception.
-- [ ] `Blog.Blazor.Test/Pages/PostTests.cs` -- cover every create-post row of the matrix -- BUG-07.
-- [ ] `Blog.Blazor.Test/Pages/PostDetailTests.cs` -- cover every comment row of the matrix -- BUG-07.
-- [ ] Run the new tests against the unfixed pages and record the failures in Implementation Notes -- BUG-07, and settles BUG-08.
-- [ ] `Blog.Blazor/Pages/Post.razor` -- inject `ISnackbar`; in `InsertPost`, check the status, read the new id, navigate to the details page, and show an error on failure -- BUG-01 to BUG-03.
-- [ ] `Blog.Blazor/Pages/PostDetail.razor` -- in `AddComment`, check the status before clearing the text and reloading, and show an error on failure or exception -- BUG-04 to BUG-06.
+- [x] `Blog.Blazor.Test/Pages/StubHttpClientFactory.cs` -- add a small `IHttpClientFactory` over a delegate-based `HttpMessageHandler` -- lets page tests choose a status, a body or an exception.
+- [x] `Blog.Blazor.Test/Pages/PostTests.cs` -- cover every create-post row of the matrix -- BUG-07.
+- [x] `Blog.Blazor.Test/Pages/PostDetailTests.cs` -- cover every comment row of the matrix -- BUG-07.
+- [x] Run the new tests against the unfixed pages and record the failures in Implementation Notes -- BUG-07, and settles BUG-08.
+- [x] `Blog.Blazor/Pages/Post.razor` -- inject `ISnackbar`; in `InsertPost`, check the status, read the new id, navigate to the details page, and show an error on failure -- BUG-01 to BUG-03.
+- [x] `Blog.Blazor/Pages/PostDetail.razor` -- in `AddComment`, check the status before clearing the text and reloading, and show an error on failure or exception -- BUG-04 to BUG-06.
 
 **Acceptance Criteria:**
 - BUG-07: WHEN the test suite runs, the regression tests shall pass with the fix, and the tests for BUG-01 to BUG-05 shall fail without it.
 - BUG-08: IF the reproduction passes on the unfixed code, THEN the implementer shall stop and record proof instead of changing the pages.
 
 ## Implementation Notes
+
+- **Before the fix (2026-12-18):** the new tests ran against the unfixed pages: 7 failed, 2 passed (the BUG-06 guard and the existing `PostHeaderTests`). The bug reproduces, so BUG-08 does not apply.
+  - `CreatedPost_OpensItsDetailsPage`: address was `/home` instead of `post/<guid>`.
+  - `RejectedPost_...` (400, 500) and `RejectedComment_...` (404, 500): no snackbar.
+  - `NoResponseToPost_...`: unhandled `HttpRequestException`.
+  - `NoResponseToComment_...`: no snackbar.
+- **After the fix:** `dotnet test Blog.Blazor.Test` passes, 9 of 9.
+- **Manual checks:** A, B and C, plus a successful comment, matched "Expected" in headless Chrome against the local backend, logged in as the dev user. With `api` stopped, the gateway answered 502 to all four attempts (the first plus three retries) before the snackbar appeared. `api` was started again.
+- A 2xx create-post response with an unreadable body also shows the create error, although the post was saved.
 
 ## Plan Change Log
 
