@@ -1,0 +1,28 @@
+# Table order is build order. `id` is permanent, never reused.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Reactions have owners"
+description = "The API gives every reaction one owner, keeps one of each type per user and post, and lets only the owner remove it. Each post read tells the user which reactions are theirs, which story 2 needs to highlight and remove them."
+verify = "Two users react to the same post. Each sees only their own reactions as theirs, and the API refuses when one tries to remove the other's."
+covers = ["REQ-01", "REQ-02", "REQ-03", "REQ-04", "REQ-05", "REQ-06", "REQ-09", "REQ-10", "REQ-11"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["_bmad-output/epic-post-reactions/prd-epic-post-reactions/prd-epic-post-reactions.md", "repositories/blog/AGENTS.md"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Reaction icons toggle"
+description = "On the post page, users see their own reactions highlighted and select an icon to add or remove a reaction. It uses the own-reaction data that story 1 adds to each post read."
+verify = "On a post with other users' Likes, a user selects Like twice. The count goes up by one with a highlight, then returns to the start with no highlight."
+covers = ["REQ-07", "REQ-08", "REQ-12"]
+context = ["_bmad-output/epic-post-reactions/prd-epic-post-reactions/prd-epic-post-reactions.md", "repositories/blog-blazor/AGENTS.md"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
