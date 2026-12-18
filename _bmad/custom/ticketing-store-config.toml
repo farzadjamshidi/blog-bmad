@@ -1,0 +1,4 @@
+# BMAD tickets are published as GitHub Issues in the workspace repo, for all four code repos.
+[tickets]
+store = "github"
+repo = "farzadjamshidi/blog-bmad"
