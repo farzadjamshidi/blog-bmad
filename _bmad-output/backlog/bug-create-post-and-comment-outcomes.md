@@ -8,7 +8,7 @@ invariants: []
 context: ["repositories/blog-blazor/AGENTS.md"]
 after: []
 assignee: ""
-refined: false
+refined: true
 hitl: false
 risk: low
 severity: P2
@@ -26,7 +26,7 @@ Two defects in `blog-blazor` give users the wrong result after they submit text.
 1. After a post is created, the app goes to `/home`. That page does not exist, so the user sees "Sorry, there's nothing at this address."
 2. When the API rejects a new post or comment, the app acts as if it worked. The user gets no error about the failed submit and loses the text.
 
-After a successful post, the user must land on a page that exists. After a failed post or comment, the user must see an error and keep the text.
+After a successful post, the user must land on the details page of the new post. After a failed post or comment, the user must see an error and keep the text.
 
 ## Reproduction
 
@@ -36,7 +36,7 @@ Environment: local backend from `repositories/blog` (`docker compose up -d --bui
 
 1. Open `/post`, enter text, and select **Create Post**.
 2. Actual: the post is saved, the address changes to `/home`, and the page shows "Sorry, there's nothing at this address."
-3. Expected: the user lands on an existing page.
+3. Expected: the details page of the new post opens (`/post/{id}`).
 
 **B. Failed post**
 
@@ -64,7 +64,7 @@ Environment: local backend from `repositories/blog` (`docker compose up -d --bui
 
 ## Acceptance Criteria
 
-- **BUG-01 — Page after a post:** WHEN the API confirms a new post, the app shall open a page that exists.
+- **BUG-01 — Page after a post:** WHEN the API confirms a new post, the app shall open the details page of that post.
 - **BUG-02 — Failed post, error:** IF a create-post request fails, THEN the app shall show an error message.
 - **BUG-03 — Failed post, text:** IF a create-post request fails, THEN the app shall keep the user on `/post` with the entered text in the field.
 - **BUG-04 — Failed comment, error:** IF an add-comment request fails, THEN the app shall show an error message.
@@ -73,7 +73,7 @@ Environment: local backend from `repositories/blog` (`docker compose up -d --bui
 - **BUG-07 — Regression tests:** WHEN the test suite runs, new regression tests shall fail without the fix and pass across affected cases.
 - **BUG-08 — No-change proof:** IF the reproduction passes on current code, THEN the implementer shall record proof in `Notes` (superseding `BUG-01` to `BUG-07`).
 
-A request fails when the API answers with a 4xx or 5xx status, or when no response arrives. An expired session (401) is excluded until its open question below is settled.
+A request fails when the API answers with a 4xx or 5xx status, or when no response arrives. An expired session (401) is out of scope.
 
 ## References
 
@@ -83,7 +83,7 @@ A request fails when the API answers with a 4xx or 5xx status, or when no respon
 
 ## Notes
 
-- Open question: which page should open after a successful post: home (`/`), the post list (`/posts`), or the new post?
-- Open question: must the text also survive an expired session? The app already shows "Your session has expired — please log in.", but `/post` requires login, so its form is removed.
-- Assumption: risk is low and severity is P2. The change is limited to two frontend pages, and users can retype lost text.
+- Decision (2026-12-18): after a successful post, the app opens the details page of the new post. The API already returns the new post's id.
+- Decision (2026-12-18): keeping the text when the session has expired is out of scope.
+- Decision (2026-12-18): risk is low and severity is P2.
 - Out of scope: adding a reaction also ignores failed responses, but the user loses no text. Duplicate posts caused by automatic retries are a separate known pitfall.
