@@ -3,7 +3,7 @@ title: "Reactions have owners"
 type: feature
 ticket: '1'
 created: '2026-12-18'
-status: built
+status: done
 baseline_revision: '896e6e99a57a938e0f24c0edab9dde15593d77b6'
 route: full
 route_source: auto
