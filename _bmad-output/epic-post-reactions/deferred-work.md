@@ -6,3 +6,6 @@
 - source_plan: `_bmad-output/epic-post-reactions/tickets/story-reaction-icons-toggle-plan.md`
   summary: Show an error in `blog-blazor` when loading or reloading a post fails.
   evidence: `LoadPostAsync` in `PostDetail.razor` only logs its errors. A failed first load leaves the page on "Loading...". A failed reload after adding a comment or toggling a reaction leaves old data on the page with no message. The gap is older than issue #5.
+- source_plan: `_bmad-output/epic-post-reactions/tickets/story-reaction-icons-toggle-plan.md`
+  summary: Keep keyboard focus on a reaction icon in `blog-blazor` after it is toggled.
+  evidence: The icons are disabled while a request runs, so the browser moves focus to the page body and keyboard users must tab back. Using `aria-disabled` with the existing guard in `ToggleInteraction` would probably fix it.

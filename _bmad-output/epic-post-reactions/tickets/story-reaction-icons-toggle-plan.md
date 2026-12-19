@@ -3,7 +3,7 @@ title: "Reaction icons toggle"
 type: feature
 ticket: '2'
 created: '2026-12-19'
-status: built
+status: done
 baseline_revision: 'f50821bf5641a66082372aa9726d8237150f13c4'
 route: full
 route_source: auto
